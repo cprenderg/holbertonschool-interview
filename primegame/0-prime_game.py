@@ -8,28 +8,34 @@ def isWinner(x, nums):
     """
     Checks if Ben or Maria wins the prime game
     """
-
     if x <= 0:
         return None
-    if x == 1:
-        return "Maria"
-    if x == 2:
-        return "Ben"
 
-    i = 0
-    primes = []
+    maria = 0
+    ben = 0
+
     for num in nums:
-        if num in primes:
-            pass
-        if isPrime(num):
-            i += 1
-            primes.append(num)
-            if i == x:
-                break
+        if roundWinner(num) == "Maria":
+            maria += 1
+        if roundWinner(num) == "Ben":
+            ben += 1
+
+    if maria == ben:
+        return None
+    if maria > ben:
+        return "Maria"
+    return "Ben"
+
+
+def roundWinner(num):
+    primes = 0
+    for i in range(num + 1):
+        if isPrime(i):
+            primes += 1
 
     if not primes:
         return None
-    if len(primes) % 2 == 0:
+    if primes % 2 == 0:
         return "Ben"
     return "Maria"
 
