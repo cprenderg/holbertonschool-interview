@@ -23,6 +23,7 @@ def isWinner(x, nums):
             pass
         if isPrime(num):
             i += 1
+            primes.append(num)
             if i == x:
                 break
 
