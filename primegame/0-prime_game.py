@@ -9,7 +9,7 @@ def isWinner(x, nums):
     Checks if Ben or Maria wins the prime game
     """
 
-    if x == 0:
+    if x <= 0:
         return None
     if x == 1:
         return "Maria"
@@ -23,13 +23,12 @@ def isWinner(x, nums):
             pass
         if isPrime(num):
             i += 1
-            primes.append(num)
-            if i <= x:
+            if i == x:
                 break
 
     if not primes:
         return None
-    if i % 2 == 0:
+    if len(primes) % 2 == 0:
         return "Ben"
     return "Maria"
 
@@ -37,6 +36,8 @@ def isWinner(x, nums):
 def isPrime(i):
     if i <= 2:
         return True
+    if i % 2 == 0:
+        return False
     for num in range(3, i//2, 2):
         if i % num == 0:
             return False
