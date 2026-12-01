@@ -13,10 +13,14 @@ def isWinner(x, nums):
 
     maria = 0
     ben = 0
+    sieve = sieveOfEratosthenes(max(nums))
 
     for num in nums:
-        winner = sieveOfEratosthenes(num)
-        if winner % 2 == 0:
+        primes = 0
+        for i in range(num + 1):
+            if sieve[i]:
+                primes += 1
+        if primes % 2 == 0:
             ben += 1
         else:
             maria += 1
@@ -40,4 +44,4 @@ def sieveOfEratosthenes(n):
                 is_prime[multiple] = False
         p += 1
 
-    return is_prime.count(True)
+    return is_prime
