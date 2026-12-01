@@ -15,10 +15,11 @@ def isWinner(x, nums):
     ben = 0
 
     for num in nums:
-        if roundWinner(num) == "Maria":
-            maria += 1
-        if roundWinner(num) == "Ben":
+        winner = sieveOfEratosthenes(num)
+        if winner % 2 == 0:
             ben += 1
+        else:
+            maria += 1
 
     if maria == ben:
         return None
@@ -27,25 +28,16 @@ def isWinner(x, nums):
     return "Ben"
 
 
-def roundWinner(num):
-    primes = 0
-    for i in range(num + 1):
-        if isPrime(i):
-            primes += 1
+def sieveOfEratosthenes(n):
+    is_prime = [True] * (n + 1)
+    is_prime[0] = False
+    is_prime[1] = False
 
-    if not primes:
-        return None
-    if primes % 2 == 0:
-        return "Ben"
-    return "Maria"
+    p = 2
+    while p * p <= n:
+        if is_prime[p]:
+            for multiple in range(p * p, n + 1, p):
+                is_prime[multiple] = False
+        p += 1
 
-
-def isPrime(i):
-    if i <= 2:
-        return True
-    if i % 2 == 0:
-        return False
-    for num in range(3, i//2, 2):
-        if i % num == 0:
-            return False
-    return True
+    return is_prime.count(True)
